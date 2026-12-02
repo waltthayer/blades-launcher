@@ -104,6 +104,35 @@ const BLADES := [
 	{"name": "System", "subtitle": "System Settings, OpenRGB & Hardware Specs", "color": Color("#546E7A"), "accent": Color("#00E676"), "secondary": Color("#26C6DA"), "bg_base": Color("#070D10"), "short": "SYS"}
 ]
 
+const BLADE_SVGS := {
+	"PlayStation": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#FFFFFF" d="M26 11v39l8 2.8V21.5c0-2.6 1.2-4 3.2-3.3 2.3.7 3.2 2.8 3.2 5.6v9.8c5.6 2.7 9.8 0 9.8-7.4 0-7.5-2.7-10.7-10.3-13.2L26 11z"/><path fill="#FFFFFF" d="M24 41.2l-13.6 4.8c-4.2 1.6-4.8 4.4-1.4 5.9 3.4 1.5 8.8 1.6 12.8.2L24 51.3v-4.2l-2.6.9c-2.2.7-4.8.5-5.7-.4-.8-.8-.1-1.9 2.1-2.7L24 42.7v-1.5z"/><path fill="#FFFFFF" d="M36 44.5v4.3l14.5-5.1c4.1-1.5 4.9-4.1 1.6-5.5-3.3-1.4-8.6-1.5-12.7 0L36 39.4v4.1l3.6-1.3c2.3-.8 4.9-.6 5.8.2.8.8.1 1.9-2.2 2.7L36 47.6z"/></svg>',
+	"Nintendo": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="7" y="7" width="50" height="50" rx="12" fill="none" stroke="#FFFFFF" stroke-width="3.5"/><path fill="#FFFFFF" d="M29 14H21c-4 0-7 3-7 7v22c0 4 3 7 7 7h8V14zm-7.5 16.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/><path fill="none" stroke="#FFFFFF" stroke-width="3.5" d="M35 14h8c3.8 0 7 3.2 7 7v22c0 3.8-3.2 7-7 7h-8V14z"/><circle cx="42.5" cy="36" r="3.8" fill="#FFFFFF"/></svg>',
+	"Xbox": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#FFFFFF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="3"/><path fill="#FFFFFF" d="M20.5 14.5C24 12.2 27.9 11 32 11s8 1.2 11.5 3.5c-4.3 1.7-8.2 4.6-11.5 8.1-3.3-3.5-7.2-6.4-11.5-8.1z"/><path fill="#FFFFFF" d="M13.6 21.8C11.3 25.4 10 29.6 10 34c0 5.9 2.3 11.2 6.1 15.1.8-6.4 4.8-13.4 11.1-18.8-4.5-4.3-9.3-7.2-13.6-8.5z"/><path fill="#FFFFFF" d="M50.4 21.8c-4.3 1.3-9.1 4.2-13.6 8.5 6.3 5.4 10.3 12.4 11.1 18.8C51.7 45.2 54 39.9 54 34c0-4.4-1.3-8.6-3.6-12.2z"/></svg>',
+	"RetroArch": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#FFFFFF" d="M18 14h5v5h-5zm23 0h5v5h-5zM23 19h5v5h-5zm13 0h5v5h-5zM18 24h28v15H18zm-5 5h5v10h-5zm33 0h5v10h-5zM13 39h5v5h-5zm10 0h5v5h-5zm13 0h5v5h-5zm10 0h5v5h-5zM18 44h10v5H18zm18 0h10v5H36z"/><rect x="23" y="28" width="5" height="5" fill="#043038"/><rect x="36" y="28" width="5" height="5" fill="#043038"/></svg>',
+	"Steam": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="#FFFFFF"/><path fill="#0C2A44" d="M6.2 35.4l13.7 5.7a7.8 7.8 0 0 0 14.9-2.8l10.6-7.6a10.4 10.4 0 1 0-10.9-17.6L26.8 25a7.8 7.8 0 0 0-5.4 3.4L6.8 22.3a26 26 0 0 0-.6 13.1z"/><circle cx="40.5" cy="22.5" r="6.5" fill="#FFFFFF"/><circle cx="40.5" cy="22.5" r="3.8" fill="#0C2A44"/><circle cx="27" cy="38" r="4.6" fill="#FFFFFF"/></svg>',
+	"Epic Games": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#1E222B" stroke="#FFFFFF" stroke-width="3.5" d="M13 10h38v33L32 55 13 43V10z"/><path fill="#FFFFFF" d="M22 18h20v5H27v5h12v5H27v5h15v5H22V18z"/></svg>',
+	"GOG": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="10" fill="#6D1EEB" stroke="#FFFFFF" stroke-width="2.5"/><circle cx="19" cy="23" r="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="32" cy="23" r="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="45" cy="23" r="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="19" cy="40" r="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><circle cx="32" cy="40" r="5" fill="none" stroke="#FFFFFF" stroke-width="3"/><path fill="none" stroke="#FFFFFF" stroke-width="3" d="M40 45V35l5 5 5-5v10"/></svg>',
+	"Ubisoft": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#FFFFFF" stroke-width="4.5"/><path fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" d="M32 14c10 0 17 7.5 17 17 0 9-7 15-15.5 15-7.5 0-13-5.2-13-12 0-6 4.5-10 10.5-10 4.8 0 8.5 3.3 8.5 7.5 0 3.6-2.8 6.2-6.2 6.2-2.8 0-4.8-1.9-4.8-4.3"/></svg>',
+	"EA": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="25" fill="#FF2222" stroke="#FFFFFF" stroke-width="2.5"/><path fill="#FFFFFF" d="M17 22h14l-2 4.5h-9l-1 3.5h8l-1.8 4.2h-8l-1.2 4h9.5L23.5 43H10l7-21z"/><path fill="#FFFFFF" d="M37.5 22h6.2l6.3 21h-5.8l-1.1-4.2h-7l-2.3 4.2H28l9.5-21zm1.8 6.5l-2.6 6.2h5.2l-2.6-6.2z"/></svg>',
+	"System": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#FFFFFF" fill-rule="evenodd" d="M29 8h6l2 7 6 2.5 6-3.5 4.2 4.2-3.5 6 2.5 6 7 2v6l-7 2-2.5 6 3.5 6-4.2 4.2-6-3.5-6 2.5-2 7h-6l-2-7-6-2.5-6 3.5-4.2-4.2 3.5-6-2.5-6-7-2v-6l7-2 2.5-6-3.5-6 4.2-4.2 6 3.5 6-2.5 2-7zm3 14a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/></svg>'
+}
+
+var logo_cache := {}
+
+func _get_blade_logo(bname: String, svg_scale: float = 1.5) -> Texture2D:
+	var key := "%s_%.1f" % [bname, svg_scale]
+	if logo_cache.has(key):
+		return logo_cache[key]
+	var svg_str: String = String(BLADE_SVGS.get(bname, ""))
+	if svg_str == "":
+		return null
+	var img := Image.new()
+	if img.load_svg_from_string(svg_str, svg_scale) == OK:
+		var tex := ImageTexture.create_from_image(img)
+		logo_cache[key] = tex
+		return tex
+	return null
+
 const GAME_MENU_ITEMS: Array[String] = ["Library", "Favorites", "Recently Played", "Free Games & Downloads", "Settings"]
 const GAME_MENU_ICONS: Array[String] = ["pad", "star", "clock", "download", "gear"]
 const SYSTEM_MENU_ITEMS: Array[String] = ["System Specs", "OpenRGB & Lighting", "Free Games RSS (All)", "Storage & Drives", "Library Scanner"]
@@ -166,7 +195,7 @@ var hero_flow_bg: ColorRect
 var hero_flow_mat: ShaderMaterial
 var hero_tex: TextureRect
 var hero_center: VBoxContainer
-var hero_emblem_lbl: Label
+var hero_logo_tex: TextureRect
 var hero_title: Label
 var hero_sub: Label
 var specs_box: VBoxContainer
@@ -450,18 +479,12 @@ func _build_ui() -> void:
 	hero_center.add_theme_constant_override("separation", 12)
 	hero_clip.add_child(hero_center)
 
-	var emblem_circle := PanelContainer.new()
-	emblem_circle.custom_minimum_size = Vector2(116, 116)
-	emblem_circle.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	emblem_circle.add_theme_stylebox_override("panel", _glass_box(Color(0.92, 0.98, 1.0, 0.92), Color(0.55, 0.90, 1.0, 0.8), 58))
-	hero_center.add_child(emblem_circle)
-
-	hero_emblem_lbl = Label.new()
-	hero_emblem_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hero_emblem_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	hero_emblem_lbl.add_theme_font_size_override("font_size", 36)
-	hero_emblem_lbl.add_theme_color_override("font_color", Color("#0B2A45"))
-	emblem_circle.add_child(hero_emblem_lbl)
+	hero_logo_tex = TextureRect.new()
+	hero_logo_tex.custom_minimum_size = Vector2(148, 148)
+	hero_logo_tex.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	hero_logo_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	hero_logo_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	hero_center.add_child(hero_logo_tex)
 
 	hero_title = Label.new()
 	hero_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -768,11 +791,13 @@ func _create_blade_tab(idx: int, data: Dictionary) -> Control:
 	ctext.glow_color = data["accent"]
 	tab.add_child(ctext)
 
-	var badge := PanelContainer.new()
-	badge.position = Vector2(72, 92)
-	badge.custom_minimum_size = Vector2(38, 38)
+	var badge := TextureRect.new()
+	badge.position = Vector2(68, 86)
+	badge.size = Vector2(46, 46)
+	badge.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	badge.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	badge.texture = _get_blade_logo(data["name"], 1.5)
 	badge.mouse_filter = Control.MOUSE_FILTER_STOP
-	badge.add_theme_stylebox_override("panel", _glass_box(Color(1, 1, 1, 0.24), Color(1, 1, 1, 0.85), 19))
 	badge.gui_input.connect(func(ev: InputEvent):
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			if idx != current_blade:
@@ -785,14 +810,6 @@ func _create_blade_tab(idx: int, data: Dictionary) -> Control:
 				_update_blade_visuals(true)
 	)
 	tab.add_child(badge)
-
-	var badge_lbl := Label.new()
-	badge_lbl.text = data["short"]
-	badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	badge_lbl.add_theme_font_size_override("font_size", 13)
-	badge_lbl.add_theme_color_override("font_color", Color.WHITE)
-	badge.add_child(badge_lbl)
 
 	tab.set_meta("mat", mat)
 	tab.set_meta("ctext", ctext)
@@ -989,8 +1006,10 @@ func _update_blade_visuals(animate: bool = true) -> void:
 			target_x = w + blade_box_w * 0.16 - blade_box_w - offset_from_right * tab_step
 			curve_dir = 1.0
 
+		var b_sz := 52.0 if i == current_blade else 42.0
+		badge.size = Vector2(b_sz, b_sz)
 		var curve_off := ((1.0 - y_norm * y_norm) - 0.38) * (-curve_dir) * 0.44
-		badge.position = Vector2((0.5 + curve_off) * blade_box_w - 19.0, badge_y)
+		badge.position = Vector2((0.5 + curve_off) * blade_box_w - b_sz * 0.5, badge_y - (b_sz - 42.0) * 0.5)
 
 		var b_col: Color = BLADES[i]["color"]
 		var g_col: Color = BLADES[i]["accent"]
@@ -1046,7 +1065,7 @@ func _set_hero_blade_overview() -> void:
 	hero_flow_bg.visible = true
 	hero_center.visible = true
 	hero_footer.visible = false
-	hero_emblem_lbl.text = bdata["short"]
+	hero_logo_tex.texture = _get_blade_logo(String(bdata["name"]), 3.0)
 	hero_title.text = String(bdata["name"]).to_upper()
 	hero_sub.text = "%d Items Ready • ScopeBuddy %s" % [_get_games_for_blade(bdata["name"]).size(), "ON" if use_scopebuddy else "OFF"]
 
@@ -1128,7 +1147,7 @@ func _set_hero_game_preview(g: Dictionary) -> void:
 	else:
 		hero_tex.texture = null
 		hero_center.visible = true
-		hero_emblem_lbl.text = String(BLADES[current_blade]["short"])
+		hero_logo_tex.texture = _get_blade_logo(String(BLADES[current_blade]["name"]), 3.0)
 		hero_title.text = String(g.get("title", ""))
 		hero_sub.text = String(g.get("source", g.get("blade", ""))) + (" • Fetching Art..." if (g.has("appid") or g.has("art_url")) else "")
 
