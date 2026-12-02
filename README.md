@@ -25,3 +25,8 @@ A standalone Xbox 360 Blades-inspired game launcher built with **Godot 4** and *
 - **`B` / `Esc`**: Back
 - **`X`**: Toggle Favorite / ScopeBuddy (`scb`)
 - **`Y`**: Search all blades
+
+## Support
+If you enjoy Blades Launcher, you can buy me a coffee via PayPal:
+
+[![Buy Me a Coffee via PayPal](https://img.shields.io/badge/Buy%20Me%20a%20Coffee%20(PayPal)-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/paypalme/WalterThayer72)
